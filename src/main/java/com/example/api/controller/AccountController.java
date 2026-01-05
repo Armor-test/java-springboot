@@ -39,6 +39,17 @@ public class AccountController {
         return ResponseEntity.ok(accountService.getAllAccounts(pageable));
     }
 
+    @GetMapping
+    @Operation(summary = "Get all accounts", description = "Retrieve all accounts with pagination")
+    @ApiResponses({
+        @ApiResponse(responseCode = "200", description = "Accounts retrieved successfully"),
+        @ApiResponse(responseCode = "401", description = "Unauthorized")
+    })
+    public ResponseEntity<Page<AccountResponse>> getAllAccounts(Pageable pageable) {
+        return ResponseEntity.ok(accountService.getAllAccounts(pageable));
+    }
+
+
     @GetMapping("/{accountId}")
     @Operation(summary = "Get account by ID", description = "Retrieve a specific account by its ID")
     @ApiResponses({
