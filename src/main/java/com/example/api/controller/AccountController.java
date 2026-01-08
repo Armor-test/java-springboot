@@ -50,6 +50,17 @@ public class AccountController {
         return ResponseEntity.ok(accountService.getAccountById(accountId));
     }
 
+    @GetMapping("/{accountId}")
+    @Operation(summary = "Get account by ID", description = "Retrieve a specific account by its ID")
+    @ApiResponses({
+        @ApiResponse(responseCode = "200", description = "Account found"),
+        @ApiResponse(responseCode = "404", description = "Account not found")
+    })
+    public ResponseEntity<AccountResponse> getAccountById(
+            @Parameter(description = "Account ID") @PathVariable UUID accountId) {
+        return ResponseEntity.ok(accountService.getAccountById(accountId));
+    }
+    
     @PostMapping
     @Operation(summary = "Create new account", description = "Create a new bank account")
     @ApiResponse(responseCode = "201", description = "Account created successfully")
